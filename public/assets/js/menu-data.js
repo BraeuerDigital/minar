@@ -164,6 +164,17 @@ window.MINAR_DATA = {
      type "many" = beliebig viele (Extras mit Aufpreis); max: n begrenzt die Anzahl; min: n = Pflichtanzahl, unit = Bezeichnung im Hinweis */
   optionGroups: {
     "dressing":       { label: "Dressing", type: "one", options: [{ name: "Essig & Öl" }, { name: "Joghurtsoße" }] },
+    "dressing-mit-ohne": { label: "Dressing", type: "one", options: [{ name: "Essig & Öl" }, { name: "Joghurtsoße" }, { name: "Ohne Dressing" }] },
+    "burger-beilage": { label: "Beilage", type: "one", min: 1, options: [
+                        { name: "Ohne Beilage" }, { name: "Pommes", price: 3.5 }, { name: "Wedges", price: 3.5 } ] },
+    "burger-zusaetze": { label: "Weitere Burger-Extras", type: "many", max: 6, options: [
+                        { name: "Jalapeños", price: 0.5 }, { name: "Röstzwiebeln", price: 0.5 },
+                        { name: "Spiegelei", price: 1 }, { name: "Käse", price: 1 },
+                        { name: "Fleisch-Patty", price: 5 }, { name: "Käsespätzle", price: 7 } ] },
+    "burger-zusaetze-ohne-fleischpatty": { label: "Weitere Burger-Extras", type: "many", max: 5, options: [
+                        { name: "Jalapeños", price: 0.5 }, { name: "Röstzwiebeln", price: 0.5 },
+                        { name: "Spiegelei", price: 1 }, { name: "Käse", price: 1 }, { name: "Käsespätzle", price: 7 } ] },
+    /* Historische Auswahl für vor der Umstellung gespeicherte Warenkörbe (max. 12 Stunden). */
     "burger-extra":   { label: "Extra Zusatz", type: "many", options: [
                         { name: "mit Pommes", price: 3.5 }, { name: "mit Wedges", price: 3.5 },
                         { name: "Jalapeños", price: 0.5 }, { name: "Röstzwiebeln", price: 0.5 },
@@ -223,7 +234,7 @@ window.MINAR_DATA = {
      img  = optionales Foto aus assets/images/<img>.jpg (+ <img>-sm.jpg)
      Neue Kategorie → danach `node tools/build.mjs` ausführen.        */
   categories: [
-    { id: "salate", slug: "salate",      name: "Salate", desc: "Wahlweise mit Essig und Öl oder Joghurtsoße (C, G).", img: "salat", imgAlt: "Bunter Salat mit Tomaten, Karotten, Gurke und Rotkohl" },
+    { id: "salate", slug: "salate",      name: "Salate", desc: "Wahlweise mit Essig und Öl oder Joghurtsoße (C, G). Bei ausgewählten Salaten auch ohne Dressing.", img: "salat", imgAlt: "Bunter Salat mit Tomaten, Karotten, Gurke und Rotkohl" },
     { id: "burger", slug: "burger",      name: "Burger", desc: "Alle mit grünem Salat, Tomaten, Gurken und Zwiebeln.", img: "burger", imgAlt: "Burger mit Rindfleisch-Patty, Cheddar, Salat, Tomate und Zwiebeln" },
     { id: "potatoes", slug: "potatoes",    name: "Potatoes" },
     { id: "fingerfood", slug: "fingerfood",  name: "Fingerfood" },
@@ -246,36 +257,36 @@ window.MINAR_DATA = {
   /* --- Gerichte --- */
   items: [
     /* SALATE */
-    { nr: "01", cat: "salate", name: "Grüner Salat", prices: [4.9], opts: ["dressing"] },
-    { nr: "02", cat: "salate", name: "Gurkensalat", prices: [5.9], codes: "G,L", opts: ["dressing"] },
-    { nr: "03", cat: "salate", name: "Tomatensalat", desc: "frische Tomaten und Zwiebeln", prices: [5.9], codes: "G", opts: ["dressing"] },
-    { nr: "04", cat: "salate", name: "Gemischter Salat", desc: "grüner Salat, Kraut, Tomaten, Gurken und Karotten", prices: [8.5], codes: "G", opts: ["dressing"] },
-    { nr: "05", cat: "salate", name: "Thunfischsalat", desc: "grüner Salat, Tomaten, Gurken, Thunfisch und Zwiebeln", prices: [9.5], codes: "D,F", opts: ["dressing"] },
+    { nr: "01", cat: "salate", name: "Grüner Salat", prices: [4.9], opts: ["dressing-mit-ohne"] },
+    { nr: "02", cat: "salate", name: "Gurkensalat", prices: [5.9], codes: "G,L", opts: ["dressing-mit-ohne"] },
+    { nr: "03", cat: "salate", name: "Tomatensalat", desc: "frische Tomaten und Zwiebeln", prices: [5.9], codes: "G", opts: ["dressing-mit-ohne"] },
+    { nr: "04", cat: "salate", name: "Gemischter Salat", desc: "grüner Salat, Kraut, Tomaten, Gurken und Karotten", prices: [8.5], codes: "G", opts: ["dressing-mit-ohne"] },
+    { nr: "05", cat: "salate", name: "Thunfischsalat", desc: "grüner Salat, Tomaten, Gurken, Thunfisch und Zwiebeln", prices: [9.5], codes: "D,F", opts: ["dressing-mit-ohne"] },
     { nr: "06", cat: "salate", name: "Casa Nova", desc: "grüner Salat, Tomaten, Gurken, Mozzarella, Oliven, Paprika", prices: [10.5], codes: "G,9", opts: ["dressing"] },
-    { nr: "07", cat: "salate", name: "Griechischer", desc: "grüner Salat, Tomaten, Gurken, Peperoni, Paprika, Oliven, Zwiebeln und Weichkäse", prices: [10.9], codes: "G,6,9", opts: ["dressing"] },
+    { nr: "07", cat: "salate", name: "Griechischer", desc: "grüner Salat, Tomaten, Gurken, Peperoni, Paprika, Oliven, Zwiebeln und Weichkäse", prices: [10.9], codes: "G,6,9", opts: ["dressing-mit-ohne"] },
     { nr: "08", cat: "salate", name: "Nizza Salat", desc: "grüner Salat, Tomaten, Gurken, Oliven, Thunfisch", prices: [10.5], codes: "D,G,6,9", opts: ["dressing"] },
-    { nr: "09", cat: "salate", name: "Schwäbischer Teller", desc: "Salat, Tomaten, Gurken, Kraut, Karotten, Ei, Schinken, Käse", prices: [10.9], codes: "C,G,F,J,2,3,6,7,8,10", opts: ["dressing"] },
-    { nr: "10", cat: "salate", name: "Chicken Salat", desc: "grüner Salat, Tomaten, Gurken, Karotten, Paprika, Mais und gegrillte Hähnchenbrust", prices: [11.9], codes: "G", opts: ["dressing"] },
-    { nr: "11", cat: "salate", name: "Minar Spezial Salat", desc: "grüner Salat, Tomaten, Gurken, Karotten, Paprika, Mais, Hähnchenbrust mit Cornflakes-Panade", prices: [12.9], codes: "A,C,G", opts: ["dressing"] },
-    { nr: "14", cat: "salate", name: "Salmone", desc: "grüner Salat, Tomaten, Gurken, Paprika, Mais, Karotten, gegrillter Lachs (200 g)", prices: [18.9], codes: "D", opts: ["dressing"] },
+    { nr: "09", cat: "salate", name: "Schwäbischer Teller", desc: "Salat, Tomaten, Gurken, Kraut, Karotten, Ei, Schinken, Käse", prices: [10.9], codes: "C,G,F,J,2,3,6,7,8,10", opts: ["dressing-mit-ohne"] },
+    { nr: "10", cat: "salate", name: "Chicken Salat", desc: "grüner Salat, Tomaten, Gurken, Karotten, Paprika, Mais und gegrillte Hähnchenbrust", prices: [11.9], codes: "G", opts: ["dressing-mit-ohne"] },
+    { nr: "11", cat: "salate", name: "Minar Spezial Salat", desc: "grüner Salat, Tomaten, Gurken, Karotten, Paprika, Mais, Hähnchenbrust mit Cornflakes-Panade", prices: [12.9], codes: "A,C,G", opts: ["dressing-mit-ohne"] },
+    { nr: "14", cat: "salate", name: "Salmone", desc: "grüner Salat, Tomaten, Gurken, Paprika, Mais, Karotten, gegrillter Lachs (200 g)", prices: [18.9], codes: "D", opts: ["dressing-mit-ohne"] },
 
     /* BURGER */
-    { nr: "20", cat: "burger", name: "Hamburgerle", desc: "100 g Rindfleisch-Patty und Smoky Cocktailsoße", prices: [6.5], codes: "A,C,G,F,J,6,7,8", opts: ["burger-extra", "dips"] },
-    { nr: "21", cat: "burger", name: "Cheeseburgerle", desc: "100 g Rindfleisch-Patty, Cheddarkäse und Smoky Cocktailsoße", prices: [6.9], codes: "A,C,G,F,J,6,7,8,2", opts: ["burger-extra", "dips"] },
-    { nr: "22", cat: "burger", name: "Fischburgerle", desc: "panierte Fischstäbchen, Remoulade, Cocktailsoße", prices: [6.9], codes: "A,C,D,G,F", opts: ["burger-extra", "dips"] },
-    { nr: "23", cat: "burger", name: "Chickenburgerle", desc: "Hähnchenbrust mit Cornflakes-Panade, Cheddarkäse und Smoky Cocktailsoße", prices: [6.9], codes: "A,C,G,F,J,6,7,8", opts: ["burger-extra", "dips"] },
-    { nr: "24", cat: "burger", name: "Hamburger XXL", desc: "200 g Rindfleisch-Patty und Smoky Cocktailsoße", prices: [10.5], codes: "A,C,G,F,J,6,7,8", opts: ["burger-extra", "dips"] },
-    { nr: "25", cat: "burger", name: "Cheeseburger XXL", desc: "200 g Rindfleisch-Patty, Cheddarkäse und Smoky Cocktailsoße", prices: [10.9], codes: "A,C,G,F,J,6,7,8,2", opts: ["burger-extra", "dips"] },
-    { nr: "26", cat: "burger", name: "Chickenburger XXL", desc: "Hähnchenbrust mit Cornflakes-Panade, Cheddarkäse, Smoky Cocktailsoße", prices: [10.9], codes: "A,C,G,F,J,6,7,8", opts: ["burger-extra", "dips"] },
-    { nr: "27", cat: "burger", name: "Hot Chili Cheeseburger XXL", desc: "200 g Rindfleisch-Patty, Cheddarkäse, Jalapeños und scharfe Smoky Cocktailsoße", prices: [12.9], codes: "A,C,G,F,J,6,7,8,2", opts: ["burger-extra", "dips"], tags: ["scharf"] },
-    { nr: "28", cat: "burger", name: "Minar Spezial Burger XXL", desc: "200 g Rindfleisch-Patty, Cheddarkäse, Rösti und Smoky Cocktailsoße", prices: [13.5], codes: "A,C,G,F,J,6,7,8,2", opts: ["burger-extra", "dips"] },
-    { nr: "29", cat: "burger", name: "Scharf Lady", desc: "Hähnchenbrust mit Cornflakes-Panade, Cheddarkäse, Jalapeños, Spiegelei, Hot-Cocktailsoße", prices: [13.5], codes: "A,C,G,F,J,6,7,8,2", opts: ["burger-extra", "dips"] },
-    { nr: "30", cat: "burger", name: "Minar BBQ Burger", desc: "Patty, Cheddarkäse, Spiegelei, Röstzwiebeln, BBQ-Soße", prices: [13.9], codes: "A,C,G", opts: ["burger-extra", "dips"] },
-    { nr: "34", cat: "burger", name: "Schwaben Burger XXL", desc: "200 g Rindfleisch-Patty, Käsespätzle, grüner Salat, Tomaten, Gurken, Röstzwiebeln und Smoky Cocktailsoße", prices: [18.9], codes: "A,C,G,F,J,6,7,8", opts: ["burger-extra", "dips"] },
-    { nr: "36", cat: "burger", name: "Minar Burger", desc: "mit Rind, Chicken Patty, grüner Salat, Tomaten, Gurken, Röstzwiebeln, Smoky Cocktailsoße, Cheddarkäse", prices: [13.9], codes: "A,C,G,F,J,2,3,6,7,8,9", opts: ["burger-extra", "dips"] },
-    { nr: "37", cat: "burger", name: "Vegetarischer Burger", desc: "vegetarisches Schnitzel, Cheddarkäse, Smoky Cocktailsoße", prices: [10.5], codes: "A,C,G,F", opts: ["burger-extra", "dips"], tags: ["vegetarisch"] },
-    { nr: "38", cat: "burger", name: "Chicken und Garnelen Burger", desc: "mit Tomaten, Gurken, Röstzwiebeln, Cocktailsoße, Cheddarkäse", prices: [12.9], codes: "A,B,C,G,F,J,2,3,6,7,8,9", opts: ["burger-extra", "dips"] },
-    { nr: "39", cat: "burger", name: "Cheese-Garnelen Burger", desc: "mit Tomaten, Cheddarkäse, Gurken, Röstzwiebeln und Cocktailsoße", prices: [12.9], codes: "A,B,C,G,F,J,3,7,9", opts: ["burger-extra", "dips"] },
+    { nr: "20", cat: "burger", name: "Hamburgerle", desc: "100 g Rindfleisch-Patty und Smoky Cocktailsoße", prices: [6.5], codes: "A,C,G,F,J,6,7,8", opts: ["burger-beilage", "burger-zusaetze", "dips"] },
+    { nr: "21", cat: "burger", name: "Cheeseburgerle", desc: "100 g Rindfleisch-Patty, Cheddarkäse und Smoky Cocktailsoße", prices: [6.9], codes: "A,C,G,F,J,6,7,8,2", opts: ["burger-beilage", "burger-zusaetze", "dips"] },
+    { nr: "22", cat: "burger", name: "Fischburgerle", desc: "panierte Fischstäbchen, Remoulade, Cocktailsoße", prices: [6.9], codes: "A,C,D,G,F", opts: ["burger-beilage", "burger-zusaetze", "dips"] },
+    { nr: "23", cat: "burger", name: "Chickenburgerle", desc: "Hähnchenbrust mit Cornflakes-Panade, Cheddarkäse und Smoky Cocktailsoße", prices: [6.9], codes: "A,C,G,F,J,6,7,8", opts: ["burger-beilage", "burger-zusaetze", "dips"] },
+    { nr: "24", cat: "burger", name: "Hamburger XXL", desc: "200 g Rindfleisch-Patty und Smoky Cocktailsoße", prices: [10.5], codes: "A,C,G,F,J,6,7,8", opts: ["burger-beilage", "burger-zusaetze", "dips"] },
+    { nr: "25", cat: "burger", name: "Cheeseburger XXL", desc: "200 g Rindfleisch-Patty, Cheddarkäse und Smoky Cocktailsoße", prices: [10.9], codes: "A,C,G,F,J,6,7,8,2", opts: ["burger-beilage", "burger-zusaetze", "dips"] },
+    { nr: "26", cat: "burger", name: "Chickenburger XXL", desc: "Hähnchenbrust mit Cornflakes-Panade, Cheddarkäse, Smoky Cocktailsoße", prices: [10.9], codes: "A,C,G,F,J,6,7,8", opts: ["burger-beilage", "burger-zusaetze", "dips"] },
+    { nr: "27", cat: "burger", name: "Hot Chili Cheeseburger XXL", desc: "200 g Rindfleisch-Patty, Cheddarkäse, Jalapeños und scharfe Smoky Cocktailsoße", prices: [12.9], codes: "A,C,G,F,J,6,7,8,2", opts: ["burger-beilage", "burger-zusaetze", "dips"], tags: ["scharf"] },
+    { nr: "28", cat: "burger", name: "Minar Spezial Burger XXL", desc: "200 g Rindfleisch-Patty, Cheddarkäse, Rösti und Smoky Cocktailsoße", prices: [13.5], codes: "A,C,G,F,J,6,7,8,2", opts: ["burger-beilage", "burger-zusaetze", "dips"] },
+    { nr: "29", cat: "burger", name: "Scharf Lady", desc: "Hähnchenbrust mit Cornflakes-Panade, Cheddarkäse, Jalapeños, Spiegelei, Hot-Cocktailsoße", prices: [13.5], codes: "A,C,G,F,J,6,7,8,2", opts: ["burger-beilage", "burger-zusaetze", "dips"] },
+    { nr: "30", cat: "burger", name: "Minar BBQ Burger", desc: "Patty, Cheddarkäse, Spiegelei, Röstzwiebeln, BBQ-Soße", prices: [13.9], codes: "A,C,G", opts: ["burger-beilage", "burger-zusaetze", "dips"] },
+    { nr: "34", cat: "burger", name: "Schwaben Burger XXL", desc: "200 g Rindfleisch-Patty, Käsespätzle, grüner Salat, Tomaten, Gurken, Röstzwiebeln und Smoky Cocktailsoße", prices: [18.9], codes: "A,C,G,F,J,6,7,8", opts: ["burger-beilage", "burger-zusaetze", "dips"] },
+    { nr: "36", cat: "burger", name: "Minar Burger", desc: "mit Rind, Chicken Patty, grüner Salat, Tomaten, Gurken, Röstzwiebeln, Smoky Cocktailsoße, Cheddarkäse", prices: [13.9], codes: "A,C,G,F,J,2,3,6,7,8,9", opts: ["burger-beilage", "burger-zusaetze", "dips"] },
+    { nr: "37", cat: "burger", name: "Vegetarischer Burger", desc: "vegetarisches Schnitzel, Cheddarkäse, Smoky Cocktailsoße", prices: [10.5], codes: "A,C,G,F", opts: ["burger-beilage", "burger-zusaetze-ohne-fleischpatty", "dips"], tags: ["vegetarisch"] },
+    { nr: "38", cat: "burger", name: "Chicken und Garnelen Burger", desc: "mit Tomaten, Gurken, Röstzwiebeln, Cocktailsoße, Cheddarkäse", prices: [12.9], codes: "A,B,C,G,F,J,2,3,6,7,8,9", opts: ["burger-beilage", "burger-zusaetze", "dips"] },
+    { nr: "39", cat: "burger", name: "Cheese-Garnelen Burger", desc: "mit Tomaten, Cheddarkäse, Gurken, Röstzwiebeln und Cocktailsoße", prices: [12.9], codes: "A,B,C,G,F,J,3,7,9", opts: ["burger-beilage", "burger-zusaetze", "dips"] },
 
     /* POTATOES */
     { nr: "40", cat: "potatoes", name: "Pommes", prices: [["klein", 4.9], ["groß", 6.9]], opts: ["dips"] },
@@ -302,9 +313,9 @@ window.MINAR_DATA = {
     { nr: "66", cat: "fingerfood", name: "Filo Pastry Shrimps", desc: "8 Stück", prices: [9.9], codes: "A,B", opts: ["dips"] },
 
     /* PARTY PLATTEN */
-    { nr: "70", cat: "partyplatten", name: "Fingerfood Platte", desc: "Putenschnitzel paniert, Onion Rings, Mozzarella Sticks, Chicken Wings, Pommes oder Wedges, Frühlingsrollen, Rösti, Kroketten, verschiedene Dips", prices: [["2 Personen", 34.9], ["4 Personen", 48.9]], codes: "A,C,G,6", opts: ["beilage-pw", "platte-sossen", "dips-extra"] },
-    { nr: "71", cat: "partyplatten", name: "Burger Platte", desc: "Hamburgerle oder Chicken Burger, Mozzarella Sticks, Chicken Wings, Pommes oder Wedges, Frühlingsrollen, Rösti, Kroketten und verschiedene Dips", prices: [["2 Personen", 34.9], ["4 Personen", 48.9]], codes: "A,C,G,F,J,6,7,8", opts: ["platte-burger", "beilage-pw", "platte-sossen", "dips-extra"] },
-    { nr: "72", cat: "partyplatten", name: "Minar Spezial Platte", desc: "Hackfleischdrehspieß, Beilage Salat, Mozzarella Sticks, Chicken Wings, Pommes oder Wedges, Frühlingsrollen, Rösti, Kroketten, verschiedene Dips", prices: [["2 Personen · 2 kleine Salate", 34.9], ["4 Personen · 2 große Salate", 48.9]], codes: "A,C,G,F,J,6,7,8", opts: ["beilage-pw", "platte-sossen", "dips-extra"] },
+    { nr: "70", cat: "partyplatten", name: "Fingerfood Platte", desc: "Paniertes Putenschnitzel, Onion Rings, Mozzarella-Sticks, Chicken Wings, Frühlingsrollen, Rösti und Kroketten. Pommes oder Wedges nach Wahl. Für 2 Personen sind 2 Soßen inklusive, für 4 Personen 4.", prices: [["2 Personen", 34.9], ["4 Personen", 48.9]], codes: "A,C,G,6", opts: ["beilage-pw", "platte-sossen", "dips-extra"] },
+    { nr: "71", cat: "partyplatten", name: "Burger Platte", desc: "Hamburgerle und Chickenburgerle frei kombinierbar: 2 Burger bei der Platte für 2 Personen, 4 bei der Platte für 4 Personen. Dazu Mozzarella-Sticks, Chicken Wings, Frühlingsrollen, Rösti und Kroketten. Pommes oder Wedges nach Wahl. Je nach Größe 2 oder 4 Soßen inklusive.", prices: [["2 Personen", 34.9], ["4 Personen", 48.9]], codes: "A,C,G,F,J,6,7,8", opts: ["platte-burger", "beilage-pw", "platte-sossen", "dips-extra"] },
+    { nr: "72", cat: "partyplatten", name: "Minar Spezial Platte", desc: "Hackfleischdrehspieß, Mozzarella-Sticks, Chicken Wings, Frühlingsrollen, Rösti und Kroketten. Pommes oder Wedges nach Wahl. Für 2 Personen mit 2 kleinen Salaten und 2 Soßen; für 4 Personen mit 2 großen Salaten und 4 Soßen.", prices: [["2 Personen · 2 kleine Salate", 34.9], ["4 Personen · 2 große Salate", 48.9]], codes: "A,C,G,F,J,6,7,8", opts: ["beilage-pw", "platte-sossen", "dips-extra"] },
     { nr: "73", cat: "partyplatten", name: "Menü für 1 Person", desc: "Burger Nr. 20, 21 oder 23 nach Wahl, Chicken Wings, Onion Rings, Frühlingsrollen, Mozzarella Sticks, Chicken Nuggets und Pommes oder Wedges nach Wahl. Ein Getränk inklusive.", prices: [18.5], codes: "A,C,G,F,J,2,6,7,8", opts: ["menu-burger", "beilage-pw", "menu-getraenk", "dips-extra"], tax: "kombi" },
 
     /* DIPS */

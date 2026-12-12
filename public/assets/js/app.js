@@ -354,13 +354,32 @@
     }
     return null;
   }
+  function burgerGroup(it) {
+    return it.opts.filter(function (gid) { return gid.indexOf("burger-zusaetze") === 0; })[0];
+  }
+  function isLegacyBurger(it, l) {
+    return !!(l && burgerGroup(it) && l.sel && Array.isArray(l.sel["burger-extra"]) && !l.sel["burger-beilage"]);
+  }
+  function legacyBurgerSelection(it, sel) {
+    var old = sel["burger-extra"] || [], sides = old.filter(function (i) { return i === 0 || i === 1; }),
+        gid = burgerGroup(it), withoutMeatPatty = gid === "burger-zusaetze-ohne-fleischpatty", result = {};
+    result["burger-beilage"] = sides.length > 1 ? [] : [sides.length ? (sides[0] + 1) : 0];
+    result[gid] = old.filter(function (i) { return Number.isInteger(i) && i >= 2 && i <= 7 && !(withoutMeatPatty && i === 6); })
+      .map(function (i) { return i - 2 - (withoutMeatPatty && i === 7 ? 1 : 0); });
+    result.dips = sel.dips || [];
+    return result;
+  }
   var editLine = null;                                   // Warenkorb-Zeile, die gerade angepasst wird
   function openItem(it, line) {
     if (!itemDialog) return;
     cur = it; editLine = line || null; curQty = line ? line.qty : 1;
     $("[data-item-nr]", itemForm).textContent = it.nr ? "Nr. " + it.nr : "";
     $("[data-item-title]", itemForm).textContent = it.name;
-    $("[data-item-desc]", itemForm).textContent = it.description + (it.pfand ? (it.description ? " · " : "") + "zzgl. " + money(it.pfand) + " Pfand je Stück" : "");
+    var legacyBurger = isLegacyBurger(it, line);
+    var oldBurgerChoices = legacyBurger ? line.sel["burger-extra"] : [];
+    var editHint = oldBurgerChoices.filter(function (i) { return i === 0 || i === 1; }).length > 1 ? " Bei der Änderung bitte genau eine Beilage oder keine Beilage wählen." : "";
+    if (legacyBurger && burgerGroup(it) === "burger-zusaetze-ohne-fleischpatty" && oldBurgerChoices.indexOf(6) > -1) editHint += " Bei dieser Änderung ist das Fleisch-Patty nicht mehr auswählbar.";
+    $("[data-item-desc]", itemForm).textContent = it.description + editHint + (it.pfand ? (it.description ? " · " : "") + "zzgl. " + money(it.pfand) + " Pfand je Stück" : "");
     $("[data-item-note]", itemForm).value = line ? (line.note || "") : "";
     $("[data-item-variants]", itemForm).hidden = it.prices.length < 2;
     $("[data-variant-list]", itemForm).innerHTML = it.prices.map(function (p, i) {
@@ -385,11 +404,12 @@
     }).join("");
     if (line) {                                          // bisherige Auswahl vorbelegen
       var vr = itemForm.querySelector('input[name=variant][value="' + line.v + '"]'); if (vr) vr.checked = true;
+      var previous = legacyBurger ? legacyBurgerSelection(it, line.sel) : (line.sel || {});
       it.opts.forEach(function (gid) {
-        var chosen = (line.sel && line.sel[gid]) || [];
+        var chosen = previous[gid] || (gid === "dressing-mit-ohne" ? previous.dressing : null) || [];
         if (GROUPS[gid].type === "count") { chosen.forEach(function (i) { var o = $('[data-cnt="' + gid + ":" + i + '"]', itemForm); if (o) setCount(gid, i, (+o.value || 0) + 1); }); return; }
         $$('input[data-g="' + gid + '"]', itemForm).forEach(function (x) { x.checked = chosen.indexOf(+x.value) > -1; });
-        if (GROUPS[gid].type === "one" && !chosen.length) { var f = $('input[data-g="' + gid + '"]', itemForm); if (f) f.checked = true; }
+        if (GROUPS[gid].type === "one" && !chosen.length && !(legacyBurger && gid === "burger-beilage")) { var f = $('input[data-g="' + gid + '"]', itemForm); if (f) f.checked = true; }
       });
     }
     enforceMax();
@@ -524,8 +544,9 @@
   function lineCalc(l) {
     var it = itemById[l._id], v = l.v, unit = it.prices[v].price, details = [];
     if (it.prices[v].label) details.push({ k: "Variante", t: it.prices[v].label });
-    it.opts.forEach(function (gid) {
-      var g = GROUPS[gid], chosen = (l.sel[gid] || []).map(function (i) { return g.options[i]; }).filter(Boolean);
+    var groups = isLegacyBurger(it, l) ? ["burger-extra", "dips"] : it.opts;
+    groups.forEach(function (gid) {
+      var g = GROUPS[gid], chosen = (l.sel[gid] || (gid === "dressing-mit-ohne" ? l.sel.dressing : null) || []).map(function (i) { return g.options[i]; }).filter(Boolean);
       if (!chosen.length) return;
       if (g.type === "count") {                         // Mengen zusammenfassen: „2 × BBQ Soße (+2,40 €)“
         var cnt = {}; (l.sel[gid] || []).forEach(function (i) { if (g.options[i]) cnt[i] = (cnt[i] || 0) + 1; });

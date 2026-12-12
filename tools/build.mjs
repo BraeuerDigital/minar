@@ -13,6 +13,7 @@
    assets/js/menu-data.js gelesen – dafür ist KEIN Build nötig.
    ===================================================================== */
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
@@ -29,6 +30,10 @@ const MAPS = "https://www.google.com/maps/search/?api=1&amp;query=" + encodeURIC
 const TEL = `tel:${R.phoneLink}`;
 const WA = `https://wa.me/${R.whatsappNumber}`;
 const CSS_VERSION = Date.now().toString(36);
+const MENU_VERSION = createHash("sha256")
+  .update(fs.readFileSync(path.join(ROOT, "assets/js/menu-data.js")))
+  .update(fs.readFileSync(path.join(ROOT, "assets/js/app.js")))
+  .digest("hex").slice(0, 12);
 
 /* ---------- Icons ---------- */
 const I = {
@@ -340,8 +345,8 @@ function page({ file, title, desc, active, body, dialog = false, bodyClass = "" 
 ${body(root)}
   </main>
   ${reviewBand(active)}${footer(root)}${dialog || (active !== "bestellen" && active !== "404") ? itemDialog : ""}${active !== "bestellen" && active !== "404" ? cartDrawerHtml(root) : ""}
-  <script src="${root}assets/js/menu-data.js?v=${CSS_VERSION}"></script>
-  <script src="${root}assets/js/app.js?v=${CSS_VERSION}"></script>
+  <script src="${root}assets/js/menu-data.js?v=${MENU_VERSION}"></script>
+  <script src="${root}assets/js/app.js?v=${MENU_VERSION}"></script>
   <script src="${root}assets/js/fx.js?v=${CSS_VERSION}"></script>
 </body>
 </html>

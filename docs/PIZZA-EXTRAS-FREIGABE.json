@@ -1,0 +1,927 @@
+{
+  "quelle": "https://www.lieferando.de/speisekarte/minar-kche-buchau",
+  "datenstand": "2026-12-12T22:11:55.4332897Z",
+  "status": "nicht aktiviert: Zutaten, Allergene und Zusatzstoffe der neuen Optionen vom Betrieb bestätigen",
+  "gruppen": {
+    "pizza-extras": {
+      "min": 0,
+      "max": 27,
+      "options": [
+        {
+          "name": "Oliven, geschwärzt",
+          "extraCents": 100
+        },
+        {
+          "name": "Spinat",
+          "extraCents": 100
+        },
+        {
+          "name": "Putenschinken",
+          "extraCents": 150
+        },
+        {
+          "name": "Krabben",
+          "extraCents": 250
+        },
+        {
+          "name": "Schafskäse",
+          "extraCents": 150
+        },
+        {
+          "name": "Mais",
+          "extraCents": 100
+        },
+        {
+          "name": "Peperoni",
+          "extraCents": 100
+        },
+        {
+          "name": "Jalapenos, scharf",
+          "extraCents": 100
+        },
+        {
+          "name": "Mozzarella",
+          "extraCents": 150
+        },
+        {
+          "name": "Ananas",
+          "extraCents": 100
+        },
+        {
+          "name": "Erbsen",
+          "extraCents": 100
+        },
+        {
+          "name": "Paprika",
+          "extraCents": 100
+        },
+        {
+          "name": "Tomaten",
+          "extraCents": 100
+        },
+        {
+          "name": "Kartoffeln",
+          "extraCents": 100
+        },
+        {
+          "name": "Käse",
+          "extraCents": 200
+        },
+        {
+          "name": "Gorgonzola",
+          "extraCents": 150
+        },
+        {
+          "name": "Ei",
+          "extraCents": 100
+        },
+        {
+          "name": "Hähnchenbrust",
+          "extraCents": 250
+        },
+        {
+          "name": "Salami",
+          "extraCents": 150
+        },
+        {
+          "name": "Zwiebeln",
+          "extraCents": 100
+        },
+        {
+          "name": "Lachsfilet",
+          "extraCents": 250
+        },
+        {
+          "name": "Thunfisch",
+          "extraCents": 200
+        },
+        {
+          "name": "Rinder-Drehspießfleisch",
+          "extraCents": 200
+        },
+        {
+          "name": "Broccoli",
+          "extraCents": 100
+        },
+        {
+          "name": "Meeresfrüchten",
+          "extraCents": 250
+        },
+        {
+          "name": "Sucuk",
+          "extraCents": 150
+        },
+        {
+          "name": "Pilzen",
+          "extraCents": 100
+        }
+      ]
+    },
+    "party-pizza-extras": {
+      "min": 0,
+      "max": 27,
+      "options": [
+        {
+          "name": "Erbsen",
+          "extraCents": 200
+        },
+        {
+          "name": "Krabben",
+          "extraCents": 500
+        },
+        {
+          "name": "Mais",
+          "extraCents": 200
+        },
+        {
+          "name": "Käse",
+          "extraCents": 400
+        },
+        {
+          "name": "Jalapenos, scharf",
+          "extraCents": 200
+        },
+        {
+          "name": "Meeresfrüchten",
+          "extraCents": 500
+        },
+        {
+          "name": "Schafskäse",
+          "extraCents": 300
+        },
+        {
+          "name": "Lachsfilet",
+          "extraCents": 500
+        },
+        {
+          "name": "Tomaten",
+          "extraCents": 200
+        },
+        {
+          "name": "Oliven, geschwärzt",
+          "extraCents": 200
+        },
+        {
+          "name": "Salami",
+          "extraCents": 300
+        },
+        {
+          "name": "Sucuk",
+          "extraCents": 300
+        },
+        {
+          "name": "Ananas",
+          "extraCents": 200
+        },
+        {
+          "name": "Mozzarella",
+          "extraCents": 300
+        },
+        {
+          "name": "Broccoli",
+          "extraCents": 200
+        },
+        {
+          "name": "Putenschinken",
+          "extraCents": 300
+        },
+        {
+          "name": "Gorgonzola",
+          "extraCents": 300
+        },
+        {
+          "name": "Peperoni",
+          "extraCents": 200
+        },
+        {
+          "name": "Rinder-Drehspießfleisch",
+          "extraCents": 400
+        },
+        {
+          "name": "Kartoffeln",
+          "extraCents": 200
+        },
+        {
+          "name": "Spinat",
+          "extraCents": 200
+        },
+        {
+          "name": "Hähnchenbrust",
+          "extraCents": 500
+        },
+        {
+          "name": "Zwiebeln",
+          "extraCents": 200
+        },
+        {
+          "name": "Paprika",
+          "extraCents": 200
+        },
+        {
+          "name": "Thunfisch",
+          "extraCents": 400
+        },
+        {
+          "name": "Pilzen",
+          "extraCents": 200
+        },
+        {
+          "name": "Ei",
+          "extraCents": 200
+        }
+      ]
+    },
+    "party-pizza-inklusive-referenz": [
+      {
+        "min": 1,
+        "max": 1,
+        "options": [
+          {
+            "name": "Erbsen",
+            "extraCents": 0
+          },
+          {
+            "name": "Paprika",
+            "extraCents": 0
+          },
+          {
+            "name": "Kartoffeln",
+            "extraCents": 0
+          },
+          {
+            "name": "Thunfisch",
+            "extraCents": 0
+          },
+          {
+            "name": "Krabben",
+            "extraCents": 0
+          },
+          {
+            "name": "Peperoni",
+            "extraCents": 0
+          },
+          {
+            "name": "Schafskäse",
+            "extraCents": 0
+          },
+          {
+            "name": "Pilzen",
+            "extraCents": 0
+          },
+          {
+            "name": "Spinat",
+            "extraCents": 0
+          },
+          {
+            "name": "Sucuk",
+            "extraCents": 0
+          },
+          {
+            "name": "Salami",
+            "extraCents": 0
+          },
+          {
+            "name": "Rinder-Drehspießfleisch",
+            "extraCents": 0
+          },
+          {
+            "name": "Oliven, geschwärzt",
+            "extraCents": 0
+          },
+          {
+            "name": "Mais",
+            "extraCents": 0
+          },
+          {
+            "name": "Gorgonzola",
+            "extraCents": 0
+          },
+          {
+            "name": "Mozzarella",
+            "extraCents": 0
+          },
+          {
+            "name": "Ei",
+            "extraCents": 0
+          },
+          {
+            "name": "Hähnchenbrust",
+            "extraCents": 0
+          },
+          {
+            "name": "Meeresfrüchten",
+            "extraCents": 0
+          },
+          {
+            "name": "Zwiebeln",
+            "extraCents": 0
+          },
+          {
+            "name": "Tomaten",
+            "extraCents": 0
+          },
+          {
+            "name": "Ananas",
+            "extraCents": 0
+          },
+          {
+            "name": "Putenschinken",
+            "extraCents": 0
+          },
+          {
+            "name": "Broccoli",
+            "extraCents": 0
+          },
+          {
+            "name": "Käse",
+            "extraCents": 0
+          },
+          {
+            "name": "Jalapenos, scharf",
+            "extraCents": 0
+          },
+          {
+            "name": "Lachsfilet",
+            "extraCents": 0
+          },
+          {
+            "name": "ohne Zutat",
+            "extraCents": 0
+          }
+        ]
+      },
+      {
+        "min": 1,
+        "max": 1,
+        "options": [
+          {
+            "name": "ohne weitere Zutat",
+            "extraCents": 0
+          },
+          {
+            "name": "Ananas",
+            "extraCents": 0
+          },
+          {
+            "name": "Spinat",
+            "extraCents": 0
+          },
+          {
+            "name": "Pilzen",
+            "extraCents": 0
+          },
+          {
+            "name": "Mais",
+            "extraCents": 0
+          },
+          {
+            "name": "Paprika",
+            "extraCents": 0
+          },
+          {
+            "name": "Ei",
+            "extraCents": 0
+          },
+          {
+            "name": "Kartoffeln",
+            "extraCents": 0
+          },
+          {
+            "name": "Tomaten",
+            "extraCents": 0
+          },
+          {
+            "name": "Meeresfrüchten",
+            "extraCents": 0
+          },
+          {
+            "name": "Sucuk",
+            "extraCents": 0
+          },
+          {
+            "name": "Erbsen",
+            "extraCents": 0
+          },
+          {
+            "name": "Broccoli",
+            "extraCents": 0
+          },
+          {
+            "name": "Oliven, geschwärzt",
+            "extraCents": 0
+          },
+          {
+            "name": "Gorgonzola",
+            "extraCents": 0
+          },
+          {
+            "name": "Mozzarella",
+            "extraCents": 0
+          },
+          {
+            "name": "Salami",
+            "extraCents": 0
+          },
+          {
+            "name": "Zwiebeln",
+            "extraCents": 0
+          },
+          {
+            "name": "Käse",
+            "extraCents": 0
+          },
+          {
+            "name": "Peperoni",
+            "extraCents": 0
+          },
+          {
+            "name": "Schafskäse",
+            "extraCents": 0
+          },
+          {
+            "name": "Putenschinken",
+            "extraCents": 0
+          },
+          {
+            "name": "Rinder-Drehspießfleisch",
+            "extraCents": 0
+          },
+          {
+            "name": "Jalapenos, scharf",
+            "extraCents": 0
+          },
+          {
+            "name": "Thunfisch",
+            "extraCents": 0
+          },
+          {
+            "name": "Lachsfilet",
+            "extraCents": 0
+          },
+          {
+            "name": "Hähnchenbrust",
+            "extraCents": 0
+          },
+          {
+            "name": "Krabben",
+            "extraCents": 0
+          }
+        ]
+      },
+      {
+        "min": 1,
+        "max": 1,
+        "options": [
+          {
+            "name": "ohne weitere Zutat",
+            "extraCents": 0
+          },
+          {
+            "name": "Ei",
+            "extraCents": 0
+          },
+          {
+            "name": "Rinder-Drehspießfleisch",
+            "extraCents": 0
+          },
+          {
+            "name": "Hähnchenbrust",
+            "extraCents": 0
+          },
+          {
+            "name": "Thunfisch",
+            "extraCents": 0
+          },
+          {
+            "name": "Zwiebeln",
+            "extraCents": 0
+          },
+          {
+            "name": "Peperoni",
+            "extraCents": 0
+          },
+          {
+            "name": "Paprika",
+            "extraCents": 0
+          },
+          {
+            "name": "Lachsfilet",
+            "extraCents": 0
+          },
+          {
+            "name": "Meeresfrüchten",
+            "extraCents": 0
+          },
+          {
+            "name": "Spinat",
+            "extraCents": 0
+          },
+          {
+            "name": "Schafskäse",
+            "extraCents": 0
+          },
+          {
+            "name": "Tomaten",
+            "extraCents": 0
+          },
+          {
+            "name": "Krabben",
+            "extraCents": 0
+          },
+          {
+            "name": "Putenschinken",
+            "extraCents": 0
+          },
+          {
+            "name": "Käse",
+            "extraCents": 0
+          },
+          {
+            "name": "Oliven, geschwärzt",
+            "extraCents": 0
+          },
+          {
+            "name": "Ananas",
+            "extraCents": 0
+          },
+          {
+            "name": "Sucuk",
+            "extraCents": 0
+          },
+          {
+            "name": "Salami",
+            "extraCents": 0
+          },
+          {
+            "name": "Erbsen",
+            "extraCents": 0
+          },
+          {
+            "name": "Jalapenos, scharf",
+            "extraCents": 0
+          },
+          {
+            "name": "Gorgonzola",
+            "extraCents": 0
+          },
+          {
+            "name": "Mais",
+            "extraCents": 0
+          },
+          {
+            "name": "Broccoli",
+            "extraCents": 0
+          },
+          {
+            "name": "Pilzen",
+            "extraCents": 0
+          },
+          {
+            "name": "Mozzarella",
+            "extraCents": 0
+          },
+          {
+            "name": "Kartoffeln",
+            "extraCents": 0
+          }
+        ]
+      },
+      {
+        "min": 1,
+        "max": 1,
+        "options": [
+          {
+            "name": "ohne weitere Zutat",
+            "extraCents": 0
+          },
+          {
+            "name": "Tomaten",
+            "extraCents": 0
+          },
+          {
+            "name": "Broccoli",
+            "extraCents": 0
+          },
+          {
+            "name": "Meeresfrüchten",
+            "extraCents": 0
+          },
+          {
+            "name": "Oliven, geschwärzt",
+            "extraCents": 0
+          },
+          {
+            "name": "Krabben",
+            "extraCents": 0
+          },
+          {
+            "name": "Hähnchenbrust",
+            "extraCents": 0
+          },
+          {
+            "name": "Ei",
+            "extraCents": 0
+          },
+          {
+            "name": "Mais",
+            "extraCents": 0
+          },
+          {
+            "name": "Käse",
+            "extraCents": 0
+          },
+          {
+            "name": "Kartoffeln",
+            "extraCents": 0
+          },
+          {
+            "name": "Ananas",
+            "extraCents": 0
+          },
+          {
+            "name": "Schafskäse",
+            "extraCents": 0
+          },
+          {
+            "name": "Lachsfilet",
+            "extraCents": 0
+          },
+          {
+            "name": "Spinat",
+            "extraCents": 0
+          },
+          {
+            "name": "Peperoni",
+            "extraCents": 0
+          },
+          {
+            "name": "Zwiebeln",
+            "extraCents": 0
+          },
+          {
+            "name": "Rinder-Drehspießfleisch",
+            "extraCents": 0
+          },
+          {
+            "name": "Putenschinken",
+            "extraCents": 0
+          },
+          {
+            "name": "Paprika",
+            "extraCents": 0
+          },
+          {
+            "name": "Pilzen",
+            "extraCents": 0
+          },
+          {
+            "name": "Jalapenos, scharf",
+            "extraCents": 0
+          },
+          {
+            "name": "Gorgonzola",
+            "extraCents": 0
+          },
+          {
+            "name": "Thunfisch",
+            "extraCents": 0
+          },
+          {
+            "name": "Mozzarella",
+            "extraCents": 0
+          },
+          {
+            "name": "Sucuk",
+            "extraCents": 0
+          },
+          {
+            "name": "Erbsen",
+            "extraCents": 0
+          },
+          {
+            "name": "Salami",
+            "extraCents": 0
+          }
+        ]
+      }
+    ]
+  },
+  "artikel": [
+    {
+      "artikelNr": "100",
+      "name": "Pizzabrot",
+      "referenz": "Pizzabrot (vegetarisch)",
+      "paidGroup": null
+    },
+    {
+      "artikelNr": "101",
+      "name": "Margherita",
+      "referenz": "Pizza Margherita (vegetarisch)",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "102",
+      "name": "Zwiebel",
+      "referenz": "Pizza Zwiebel",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "103",
+      "name": "Mais",
+      "referenz": "Pizza Mais",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "104",
+      "name": "Brokkoli",
+      "referenz": "Pizza Broccoli (vegetarisch)",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "105",
+      "name": "Funghi",
+      "referenz": "Pizza Funghi (vegetarisch)",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "106",
+      "name": "Salami",
+      "referenz": "Pizza Salami",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "107",
+      "name": "Schinken",
+      "referenz": "Pizza Schinken",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "108",
+      "name": "Sucuk mit Ei",
+      "referenz": "Pizza Sucuk Mit Ei",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "109",
+      "name": "Spinat",
+      "referenz": "Pizza Spinat",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "110",
+      "name": "Thunfisch",
+      "referenz": "Pizza Thunfisch",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "111",
+      "name": "Hawaii",
+      "referenz": "Pizza Hawaii",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "112",
+      "name": "Salami-Peperoni",
+      "referenz": "Pizza Salami-Peperoni",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "113",
+      "name": "Diavolo",
+      "referenz": "Pizza Diavolo",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "114",
+      "name": "Salami-Schinken",
+      "referenz": "Pizza Salami-Schinken",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "115",
+      "name": "Roma",
+      "referenz": "Pizza Roma",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "116",
+      "name": "Hackfleisch",
+      "referenz": "Pizza Hackfleisch",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "117",
+      "name": "Vegetarisch",
+      "referenz": "Pizza (vegetarisch)",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "118",
+      "name": "Pindi Express",
+      "referenz": "Pizza Pindi Express",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "119",
+      "name": "Salmone",
+      "referenz": "Pizza Salmone",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "120",
+      "name": "Gamberetti",
+      "referenz": "Pizza Gamberetti",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "121",
+      "name": "Frutti di Mare",
+      "referenz": "Pizza Frutti di Mare",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "122",
+      "name": "Speziale",
+      "referenz": "Pizza Speziale (scharf)",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "123",
+      "name": "Venezia",
+      "referenz": "Pizza Venezia",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "124",
+      "name": "Vera",
+      "referenz": "Pizza Vera",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "125",
+      "name": "Quattro Formaggi",
+      "referenz": "Pizza Quattro Formaggi (vegetarisch)",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "126",
+      "name": "Minar Spezial",
+      "referenz": "Pizza Minar Spezial (scharf)",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "128",
+      "name": "Calzone Spezial",
+      "referenz": "Calzone Spezial (scharf)",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "129",
+      "name": "Calzone Kebap",
+      "referenz": "Calzone Kebap (scharf)",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "131",
+      "name": "Sardellen",
+      "referenz": "Pizza Sardellen",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "132",
+      "name": "Artischocke",
+      "referenz": "Pizza Artischocke",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "133",
+      "name": "Paprika",
+      "referenz": "Pizza Paprika",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "134",
+      "name": "Caprese",
+      "referenz": "Pizza Caprese",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "134a",
+      "name": "Oliven",
+      "referenz": "Pizza Oliven",
+      "paidGroup": "pizza-extras"
+    },
+    {
+      "artikelNr": "135",
+      "name": "Partypizza Margherita",
+      "referenz": "Party-Pizza Margherita (vegetarisch)",
+      "paidGroup": "party-pizza-extras"
+    },
+    {
+      "artikelNr": "136",
+      "name": "Partypizza",
+      "referenz": "Party-Pizza mit 4 Zutaten nach Wahl",
+      "paidGroup": "party-pizza-extras"
+    }
+  ]
+}
