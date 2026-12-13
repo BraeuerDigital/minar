@@ -33,7 +33,7 @@ assert.equal(G["doener-becher"].options.find(o => o.name === "BBQ Soße").price,
 assert.deepEqual(D.hours,{open:"11:30",close:"21:30",orderUntil:"21:15",closedDays:[2],timezone:"Europe/Berlin"});
 assert.equal(item("116").prices[0], 10.9);
 assert.equal(item("116").codes, "A,G,F,J,2,6,7,8");
-for (const n of ["205", "206"]) assert.equal(item(n).codes, "A,C,F");
+for (const n of ["205", "206"]) assert.equal(item(n).codes, "A,C,F,G");
 assert.equal(G["partypizza-belag"].min, undefined);
 assert.equal(G["partypizza-belag"].clearLabel,"Keine zusätzlichen Beläge");
 assert.equal(G["partypizza-belag"].max, 4);

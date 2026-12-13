@@ -411,8 +411,8 @@ window.MINAR_DATA = {
     { nr: "153", cat: "nudeln", name: "Frutti di Mare", desc: "Meeresfrüchte, Knoblauch, Tomatensoße", prices: [12.9], codes: "A,B,C,D,G,N", opts: ["nudel-sorte", "nudel-ueberb"] },
 
     /* CHINESISCHE NUDELN */
-    { nr: "205", cat: "chinanudeln", name: "Chicken Vegetables Nudel", prices: [9.9], codes: "A,C,F" },
-    { nr: "206", cat: "chinanudeln", name: "Vegetables Nudel", prices: [8.9], codes: "A,C,F" },
+    { nr: "205", cat: "chinanudeln", name: "Chicken Vegetables Nudel", prices: [9.9], codes: "A,C,F,G" },
+    { nr: "206", cat: "chinanudeln", name: "Vegetables Nudel", prices: [8.9], codes: "A,C,F,G" },
 
     /* GNOCCHI */
     { nr: "210", cat: "gnocchi", name: "Napoli", desc: "mit Tomatensoße", prices: [8.9], codes: "A,C,F,6,9", opts: ["nudel-ueberb"] },
