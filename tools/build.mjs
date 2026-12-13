@@ -221,7 +221,7 @@ const orderMainHtml = (root) => `        <div class="order-main">
               <a class="cart-more" href="${root}speisekarte/index.html">${I.back} Weitere Gerichte hinzufügen</a>
               <dl class="cart-sums" data-cart-sums></dl>
               <p class="cart-cash">Zahlung ausschließlich bar bei Abholung oder Lieferung.</p>
-              <p class="cart-fine">Alle Preise in Euro inkl. gesetzlicher Umsatzsteuer. Getränkepfand (0,25 € je Getränk, Ayran ohne Pfand) und Lieferkosten werden separat ausgewiesen.</p>
+              <p class="cart-fine">Alle Preise in Euro inkl. gesetzlicher Umsatzsteuer. Getränkepfand je Gebinde und Lieferkosten werden separat ausgewiesen.</p>
             </section>
 
             <h2 class="h-red h-sm">Abholung oder Lieferung</h2>
@@ -752,7 +752,7 @@ built.push(page({
       ${h("Preise", "preise")}
       <p>Alle Preise sind Endpreise in Euro inklusive der gesetzlichen Umsatzsteuer. Zusätzlich und getrennt ausgewiesen werden:</p>
       <ul>
-        <li><strong>Getränkepfand:</strong> 0,25 € je pfandpflichtigem Getränk (bei der jeweiligen Sorte in der Speisekarte angegeben),</li>
+        <li><strong>Getränkepfand:</strong> je Gebinde wie bei der jeweiligen Getränkesorte angegeben,</li>
         <li><strong>Liefergebühr:</strong> je nach Lieferort, siehe Tabelle.</li>
       </ul>
       <p>Die Bestellübersicht ist keine Rechnung.</p>

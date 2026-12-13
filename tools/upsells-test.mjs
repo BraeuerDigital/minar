@@ -30,11 +30,12 @@ assert.deepEqual(item("73").opts, ["menu-burger", "beilage-pw", "menu-getraenk",
 assert.equal(G["menu-getraenk"].type, "one");
 assert.equal(G["doener-sosse"].max, 2);
 assert.equal(G["doener-becher"].options.find(o => o.name === "BBQ Soße").price, 1.2);
-assert.equal(D.hours.orderUntil, "21:15");
+assert.deepEqual(D.hours,{open:"11:30",close:"21:30",orderUntil:"21:15",closedDays:[2],timezone:"Europe/Berlin"});
 assert.equal(item("116").prices[0], 10.9);
 assert.equal(item("116").codes, "A,G,F,J,2,6,7,8");
 for (const n of ["205", "206"]) assert.equal(item(n).codes, "A,C,F");
-assert.equal(G["partypizza-belag"].min, 4);
+assert.equal(G["partypizza-belag"].min, undefined);
+assert.equal(G["partypizza-belag"].clearLabel,"Keine zusätzlichen Beläge");
 assert.equal(G["partypizza-belag"].max, 4);
 const pending = JSON.parse(read("docs/PIZZA-EXTRAS-FREIGABE.json"));
 assert.equal(pending.artikel.filter(r => r.paidGroup === "pizza-extras").length, 33);
@@ -49,14 +50,15 @@ const anchor = (first, last) => {
 const custom = { GROUPS: G, cents: v => Math.round(v * 100) / 100, money: v => String(v), itemById: {} };
 vm.createContext(custom);
 vm.runInContext(
+  anchor("  function depositFor(", "  function depositText(") +
   anchor("  function optPrice(", "  function selectionExtra(") +
   anchor("  function burgerGroup(", "  var editLine =") +
   anchor("  function lineCalc(", "  function totals("), custom
 );
 const roundtrip = v => JSON.parse(JSON.stringify(v));
 const bind = nr => {
-  const m = item(nr);
-  const it = { ...m, prices: m.prices.map(p => Array.isArray(p) ? { label: p[0], price: p[1] } : { price: p }), pfand: m.pfand || 0 };
+  const m = item(nr) || D.items.find(i => i.name === nr);
+  const it = { ...m, prices: m.prices.map(p => Array.isArray(p) ? { label: p[0], price: p[1] } : typeof p === "number" ? { price: p } : p), opts: m.opts || [], pfand: m.pfand || 0 };
   custom.itemById[nr] = it; return it;
 };
 const burger = bind("20");
@@ -73,6 +75,23 @@ const doner = calc("90", {"doener-sosse":[0], "doener-becher":[5]});
 assert.equal(doner.details[0].k, "Soße im Döner");
 assert.equal(doner.details[1].k, "SEPARAT IM BECHER");
 assert.equal(doner.unit, item("90").prices[0] + 1.2);
+for (const n of ["90","91","92","93","94"]) assert(item(n).opts.includes("doener-extra-im"));
+assert(!item("96").opts.includes("doener-extra-im"));
+assert.equal(calc("90", {"doener-sosse":[0,1],"doener-extra-im":[2],"doener-becher":[5]}).unit, 9.4);
+assert.deepEqual(roundtrip(calc("90", {"doener-sosse":[0,1],"doener-extra-im":[2],"doener-becher":[5]}).details).map(d=>d.k),
+  ["Soße im Döner","EXTRA IM DÖNER","SEPARAT IM BECHER"]);
+assert.equal(calc("90", {"doener-sosse":[0],"doener-extra-im":[2],"doener-becher":[5]}).unit, 8.2);
+bind("136"); assert.equal(calc("136",{}).details[0].t,"Keine zusätzlichen Beläge");
+assert.equal(calc("136",{"partypizza-belag":[0,1,2,3]}).total,34);
+for (const n of ["Fanta","Mezzo Mix"]) {
+  bind(n);
+  assert.equal(calc(n,{},2,1).pfand,0.5);
+  assert.equal(calc(n,{},2,2).pfand,0.3);
+  assert.equal(calc(n,{},2,2).total,7);
+}
+for (const n of ["Coca-Cola","Red Bull","Cola Zero","Sprite"]) assert.equal(calc(n,{},1,bind(n).prices.length-1).pfand,0.25);
+assert.equal(bind("Cola Zero").prices[1].codes,"2,11,12");
+assert.equal(calc("Ayran",{},1,bind("Ayran").prices.length-1).pfand,0);
 const version = createHash("sha256").update(menu).update(app).digest("hex").slice(0,12);
 const pub = fileURLToPath(new URL("public/",root));
 let count = 0;

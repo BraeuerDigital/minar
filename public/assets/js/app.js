@@ -34,7 +34,7 @@
   /* ---------------- Daten normalisieren ---------------- */
   var items = (D.items || []).map(function (src, i) {
     var it = {
-      _id: "i" + i, nr: src.nr || "", name: src.name, category: src.cat,
+      _id: "i" + i, nr: src.nr || "", name: src.displayName || src.name, storeName: src.name, category: src.cat,
       description: src.desc || "", tags: src.tags || [], codesCheck: !!src.codesCheck,
       allergens: [], additives: [], pfand: +src.pfand || 0,
       opts: (src.opts || []).filter(function (g) { return GROUPS[g]; })
@@ -131,14 +131,26 @@
   function codeList(codes, legend) {
     return codes.map(function (c) { var t = legend[c]; return t ? '<abbr title="' + esc(t) + '">' + esc(c) + "</abbr>" : esc(c); }).join(", ");
   }
-  function allergenHtml(it) {
+  function allergenHtml(it, v) {
     if (it.codesCheck) return '<span class="allergens allergens-check">Allergene &amp; Zusatzstoffe auf Anfrage</span>';
-    var p = [];
-    if (it.allergens.length) p.push("Allergene: " + codeList(it.allergens, LEG.allergens || {}));
-    if (it.additives.length) p.push("Zusatzstoffe: " + codeList(it.additives, LEG.additives || {}));
+    var a = it.allergens, z = it.additives, p = [];
+    if (v != null && typeof it.prices[v].codes === "string") {
+      var c = it.prices[v].codes.split(",").filter(Boolean);
+      a = c.filter(function (x) { return !/^\d+$/.test(x); }); z = c.filter(function (x) { return /^\d+$/.test(x); });
+    }
+    if (a.length) p.push("Allergene: " + codeList(a, LEG.allergens || {}));
+    if (z.length) p.push("Zusatzstoffe: " + codeList(z, LEG.additives || {}));
     // Fehlende Kennzeichnung heißt NICHT allergenfrei → „auf Anfrage“
     return p.length ? '<span class="allergens">' + p.join(" · ") + "</span>" : '<span class="allergens allergens-check">Allergene &amp; Zusatzstoffe auf Anfrage</span>';
   }
+  function depositFor(it, v) {
+    var p = it.prices[v]; return p && typeof p.pfand === "number" ? p.pfand : it.pfand;
+  }
+  function depositText(it, v) {
+    var p = depositFor(it, v);
+    return p ? "zzgl. " + money(p) + " Pfand" : "ohne Pfand";
+  }
+  function variantHasCodes(it) { return it.prices.some(function (p) { return typeof p.codes === "string"; }); }
   function priceHtml(it) {
     if (it.prices.length === 1) return money(it.prices[0].price) + (it.prices[0].label ? "<small>" + esc(it.prices[0].label) + "</small>" : "");
     return "<small>ab</small>" + money(minPrice(it));
@@ -148,11 +160,14 @@
       return '<span class="tag ' + (/veg/.test(t) ? "tag-veg" : /scharf/.test(t) ? "tag-hot" : "") + '">' + esc(t) + "</span>";
     }).join("");
     if (withCat) tags = '<span class="tag">' + esc(catById[it.category].name) + "</span>" + tags;
-    var al = allergenHtml(it);
-    if (it.pfand) al = '<span class="pfand-note">zzgl. ' + money(it.pfand) + " Pfand</span>" + al;
-    else if (it.category === "getraenke") al = '<span class="pfand-note">ohne Pfand</span>' + al;
-    var variants = it.prices.length > 1
-      ? '<span class="variants-line">' + it.prices.map(function (p) { return esc(p.label) + " " + money(p.price); }).join(" · ") + "</span>" : "<span></span>";
+    var byVariant = variantHasCodes(it), drink = it.category === "getraenke", multiple = it.prices.length > 1;
+    var al = byVariant ? "" : allergenHtml(it);
+    if (drink && !multiple) al = '<span class="pfand-note">' + depositText(it, 0) + "</span>" + al;
+    var variants = multiple
+      ? '<span class="variants-line">' + it.prices.map(function (p, i) {
+          return esc(p.label) + " " + money(p.price) + (drink ? " (" + depositText(it, i) + ")" : "") +
+            (byVariant ? " " + allergenHtml(it, i) : "");
+        }).join(drink ? "<br>" : " · ") + "</span>" : "<span></span>";
     return '<article class="dish">' +
       '<h3 class="dish-title">' + (it.nr ? '<span class="dish-nr" aria-label="Nummer ' + esc(it.nr) + '">' + esc(it.nr) + "</span>" : "") + esc(it.name) + "</h3>" +
       '<div class="dish-price">' + priceHtml(it) + "</div>" +
@@ -329,6 +344,10 @@
   function variantIdx() { return +((itemForm.querySelector("input[name=variant]:checked") || {}).value || 0); }
   function updateItemPrice() {
     var v = variantIdx(), sum = cur.prices[v].price + selectionExtra(cur, readSelection(), v).sum;
+    if (cur.category === "getraenke") {
+      $("[data-item-desc]", itemForm).innerHTML = (cur.description ? esc(cur.description) + " · " : "") +
+        depositText(cur, v) + ' je Stück<br>' + allergenHtml(cur, v);
+    }
     $$("[data-opt-price]", itemForm).forEach(function (el) {
       var p = el.getAttribute("data-opt-price").split(":"), pr = optPrice(GROUPS[p[0]].options[+p[1]], v);
       el.textContent = pr ? "+ " + money(pr) : "";
@@ -379,18 +398,20 @@
     var oldBurgerChoices = legacyBurger ? line.sel["burger-extra"] : [];
     var editHint = oldBurgerChoices.filter(function (i) { return i === 0 || i === 1; }).length > 1 ? " Bei der Änderung bitte genau eine Beilage oder keine Beilage wählen." : "";
     if (legacyBurger && burgerGroup(it) === "burger-zusaetze-ohne-fleischpatty" && oldBurgerChoices.indexOf(6) > -1) editHint += " Bei dieser Änderung ist das Fleisch-Patty nicht mehr auswählbar.";
-    $("[data-item-desc]", itemForm).textContent = it.description + editHint + (it.pfand ? (it.description ? " · " : "") + "zzgl. " + money(it.pfand) + " Pfand je Stück" : "");
+    $("[data-item-desc]", itemForm).textContent = it.description + editHint;
     $("[data-item-note]", itemForm).value = line ? (line.note || "") : "";
     $("[data-item-variants]", itemForm).hidden = it.prices.length < 2;
     $("[data-variant-list]", itemForm).innerHTML = it.prices.map(function (p, i) {
-      return '<label class="opt"><input type="radio" name="variant" value="' + i + '"' + (i === 0 ? " checked" : "") + "><span>" + esc(p.label || "Standard") + '</span><span class="opt-price">' + money(p.price) + "</span></label>";
+      return '<label class="opt"><input type="radio" name="variant" value="' + i + '"' + (i === 0 ? " checked" : "") + "><span>" + esc(p.label || "Standard") + (it.category === "getraenke" ? " (" + depositText(it, i) + ")" : "") + '</span><span class="opt-price">' + money(p.price) + "</span></label>";
     }).join("");
     $("[data-item-opts]", itemForm).innerHTML = it.opts.map(function (gid) {
       var g = GROUPS[gid], one = g.type === "one", cnt = g.type === "count", req = g.min || (cnt && (g.total || g.totalByVariant));
       // Zusatz-Kategorie als aufklappbarer Bereich; die Kopfzeile zeigt die aktuelle Auswahl
-      return '<details class="opt-group' + (cnt ? " opt-group-count" : "") + '" data-group="' + gid + '"' + (req && !line ? " open" : "") + '><summary><span class="opt-sum-head"><span class="opt-sum-title">' + esc(g.label) + (one || req ? "" : " (optional)") + "</span>" +
+      return '<details class="opt-group' + (cnt ? " opt-group-count" : "") + '" data-group="' + gid + '"' + ((g.open || req) && !line ? " open" : "") + '><summary><span class="opt-sum-head"><span class="opt-sum-title">' + esc(g.label) + (one || req ? "" : " (optional)") + "</span>" +
         (g.max || req ? ' <span class="opt-max" data-max-hint="' + gid + '"></span>' : "") +
         '</span><span class="opt-sum-sel" data-sel-hint="' + gid + '"></span></summary><div class="opt-list" role="group" aria-label="' + esc(g.label) + '">' +
+        (g.requires ? '<p class="fine" data-option-requirement="' + gid + '">Bitte zuerst zwei Inklusivsoßen wählen.</p>' : "") +
+        (g.clearLabel ? '<button type="button" class="btn-text" data-clear-choice="' + gid + '">' + esc(g.clearLabel) + '</button>' : "") +
         (cnt ? g.options.map(function (o, i) {
           var k = gid + ":" + i;
           return '<div class="opt opt-count"><span>' + esc(o.name) + '</span><span class="opt-price" data-opt-price="' + k + '"></span>' +
@@ -422,10 +443,15 @@
     cur.opts.forEach(function (gid) {                    // Mengen-Gruppen: Gesamtzahl je Variante einhalten
       var g = GROUPS[gid]; if (g.type !== "count") return;
       var t = groupTotal(g, v), c = counts(gid), sm = c.reduce(function (a, b) { return a + b; }, 0);
+      var locked = g.requires && $$('input[data-g="' + g.requires.group + '"]:checked', itemForm).length < g.requires.min;
+      if (g.requires) {
+        $('[data-option-requirement="' + gid + '"]', itemForm).hidden = !locked;
+        if (locked && sm) { c = c.map(function (_, i) { setCount(gid, i, 0); return 0; }); sm = 0; }
+      }
       for (var i = c.length - 1; t && sm > t && i >= 0; i--) { while (c[i] > 0 && sm > t) { c[i]--; sm--; } setCount(gid, i, c[i]); }
       c.forEach(function (n, i) {
         var plus = $('[data-cnt-plus="' + gid + ":" + i + '"]', itemForm), minus = $('[data-cnt-minus="' + gid + ":" + i + '"]', itemForm);
-        plus.disabled = (t && sm >= t) || n >= (g.maxEach || 99); minus.disabled = n <= 0;
+        plus.disabled = !!locked || (t && sm >= t) || n >= (g.maxEach || 99); minus.disabled = n <= 0;
       });
       var hint = $('[data-max-hint="' + gid + '"]', itemForm);
       if (hint) hint.textContent = t ? sm + " von " + t + " gewählt" : "";
@@ -445,12 +471,17 @@
       if (GROUPS[gid].type === "count") return;
       var names = $$('input[data-g="' + gid + '"]:checked', itemForm).map(function (b) { return GROUPS[gid].options[+b.value].name; });
       var el = $('[data-sel-hint="' + gid + '"]', itemForm);
-      if (el) { el.textContent = names.length ? names.join(", ") : "keine Auswahl"; el.classList.toggle("is-empty", !names.length); }
+      if (el) { el.textContent = names.length ? names.join(", ") : (GROUPS[gid].clearLabel || "keine Auswahl"); el.classList.toggle("is-empty", !names.length); }
     });
   }
   if (itemForm) {
     itemForm.addEventListener("change", function () { enforceMax(); updateItemPrice(); });
     itemForm.addEventListener("click", function (e) {
+      var clear = e.target.closest("[data-clear-choice]");
+      if (clear) {
+        $$('input[data-g="' + clear.getAttribute("data-clear-choice") + '"]', itemForm).forEach(function (b) { b.checked = false; });
+        enforceMax(); updateItemPrice(); return;
+      }
       var b = e.target.closest("[data-cnt-plus],[data-cnt-minus]"); if (!b || b.disabled) return;
       var k = (b.getAttribute("data-cnt-plus") || b.getAttribute("data-cnt-minus")).split(":"), o = $('[data-cnt="' + k[0] + ":" + k[1] + '"]', itemForm);
       setCount(k[0], +k[1], Math.max(0, (+o.value || 0) + (b.hasAttribute("data-cnt-plus") ? 1 : -1)));
@@ -529,7 +560,7 @@
     else { var old = store.get("minar-cart-v3"); if (Array.isArray(old)) lines = old; }
     lsDel("minar-cart-v3");
     return lines.filter(function (l) {
-      var it = items.filter(function (i) { return i.nr === l.nr && i.name === l.name; })[0];
+      var it = items.filter(function (i) { return i.nr === l.nr && (i.storeName === l.name || i.name === l.name); })[0];
       if (!it || !it.prices[l.v] || !(l.qty > 0)) return false;
       l._id = it._id; l.sel = l.sel || {}; l.note = l.note || ""; l.qty = Math.min(50, Math.floor(l.qty));
       l.key = lineKey(it, l.v, l.sel, l.note); return true;
@@ -544,9 +575,12 @@
   function lineCalc(l) {
     var it = itemById[l._id], v = l.v, unit = it.prices[v].price, details = [];
     if (it.prices[v].label) details.push({ k: "Variante", t: it.prices[v].label });
+    if (it.opts.includes("partypizza-belag") && !(l.sel["partypizza-belag"] || []).length) details.push({ k: "Beläge", t: "Keine zusätzlichen Beläge" });
     var groups = isLegacyBurger(it, l) ? ["burger-extra", "dips"] : it.opts;
     groups.forEach(function (gid) {
-      var g = GROUPS[gid], chosen = (l.sel[gid] || (gid === "dressing-mit-ohne" ? l.sel.dressing : null) || []).map(function (i) { return g.options[i]; }).filter(Boolean);
+      var g = GROUPS[gid];
+      if (g.requires && (l.sel[g.requires.group] || []).length < g.requires.min) return;
+      var chosen = (l.sel[gid] || (gid === "dressing-mit-ohne" ? l.sel.dressing : null) || []).map(function (i) { return g.options[i]; }).filter(Boolean);
       if (!chosen.length) return;
       if (g.type === "count") {                         // Mengen zusammenfassen: „2 × BBQ Soße (+2,40 €)“
         var cnt = {}; (l.sel[gid] || []).forEach(function (i) { if (g.options[i]) cnt[i] = (cnt[i] || 0) + 1; });
@@ -561,7 +595,8 @@
     });
     if (l.note && l.note.trim()) details.push({ k: "Hinweis", t: l.note.trim() });
     unit = cents(unit);
-    return { it: it, qty: l.qty, unit: unit, total: cents(unit * l.qty), pfandUnit: it.pfand, pfand: cents(it.pfand * l.qty), details: details };
+    var pfandUnit = depositFor(it, v);
+    return { it: it, qty: l.qty, unit: unit, total: cents(unit * l.qty), pfandUnit: pfandUnit, pfand: cents(pfandUnit * l.qty), details: details };
   }
   function totals() {
     var t = { goods: 0, pfand: 0, count: 0 };
@@ -981,10 +1016,11 @@
         '<button class="icon-btn sheet-close" type="button" data-close aria-label="Schließen">×</button></div>' +
         '<ul class="drink-list">' + drinks.map(function (d) {
           return '<li class="drink" data-drink="' + d._id + '"><div class="drink-name">' + esc(d.name) +
-            '<small class="drink-pfand">' + (d.pfand ? "zzgl. " + money(d.pfand) + " Pfand" : "ohne Pfand") + "</small>" +
+            (variantHasCodes(d) ? "" : allergenHtml(d)) +
             '<span class="drink-added" data-added hidden></span></div>' +
             '<div class="drink-sizes">' + d.prices.map(function (p, i) {
-              return '<button type="button" class="drink-size" data-v="' + i + '">' + (p.label ? esc(p.label) + " · " : "") + money(p.price) + "</button>";
+              return '<div><button type="button" class="drink-size" data-v="' + i + '">' + (p.label ? esc(p.label) + " · " : "") + money(p.price) +
+                '<br><small class="drink-pfand">' + depositText(d, i) + "</small></button>" + (variantHasCodes(d) ? allergenHtml(d, i) : "") + "</div>";
             }).join("") + "</div></li>";
         }).join("") + "</ul>" +
         '<div class="sheet-foot drink-foot"><button type="button" class="btn btn-link" data-drinks-skip>Ohne Getränk weiter</button>' +

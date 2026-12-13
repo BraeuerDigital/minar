@@ -25,7 +25,8 @@
                                   //   NICHT angezeigt („auf Anfrage“)
      opts: ["dressing"],          // optional: ids aus "optionGroups"
      tags: ["vegetarisch"],       // nur, wenn die Karte es so benennt
-     pfand: 0.25                  // Getränkepfand je Stück in € (separat ausgewiesen, 0 = kein Pfand)
+     pfand: 0.25,                 // Standard-Pfand je Stück (separat ausgewiesen, 0 = kein Pfand)
+     // Preisvarianten können bei Bedarf ein eigenes {label, price, pfand, codes} haben.
    }
    ===================================================================== */
 
@@ -90,14 +91,14 @@ window.MINAR_DATA = {
     byName: { "Ayran": "ayran" }
   },
 
-  menuSource: "Alle Preise in Euro inkl. gesetzlicher Umsatzsteuer. Getränke zzgl. 0,25 € Pfand (Ayran ohne Pfand). Zahlung ausschließlich bar.",
+  menuSource: "Alle Preise in Euro inkl. gesetzlicher Umsatzsteuer. Getränkepfand je Gebinde wie angegeben. Zahlung ausschließlich bar.",
 
   /* --- Öffnungszeiten (laut Karte) ---
      Wochentage: 0 = Sonntag, 1 = Montag, 2 = Dienstag … 6 = Samstag  */
   hours: {
     open: "11:30",
     close: "21:30",
-    orderUntil: "21:15",        // Bestellannahme (Lieferung UND Abholung) endet um 21:15 – Betreiberentscheidung 16.11.2026
+    orderUntil: "21:15",        // Bestellannahme laut Flyer bis 21:15 (Lieferung und Abholung)
     closedDays: [2], // Dienstag Ruhetag
     timezone: "Europe/Berlin"
   },
@@ -206,15 +207,22 @@ window.MINAR_DATA = {
     "doener-sosse":   { label: "Soße im Döner – bis zu 2 inklusive", short: "Soße im Döner", type: "many", max: 2, options: [
                         { name: "Dönersoße" }, { name: "Cocktailsoße" }, { name: "Hot Cocktailsoße" },
                         { name: "Sour Cream" }, { name: "Minar Spezial Soße" }, { name: "BBQ Soße" }, { name: "Sweet Chili Soße" } ] },
+    /* Dieselben bereits einzeln angebotenen Soßen und Aufpreise wie im Becher,
+       hier ausschließlich im Döner und erst nach zwei gewählten Inklusivsoßen. */
+    "doener-extra-im": { label: "Weitere Soßen im Döner (Aufpreis)", short: "EXTRA IM DÖNER", type: "count", maxEach: 1,
+                        requires: { group: "doener-sosse", min: 2 },
+                        options: [
+                        { name: "Dönersoße", price: 1.2 }, { name: "Cocktailsoße", price: 1.2 }, { name: "Hot Cocktailsoße", price: 1.2 },
+                        { name: "Sour Cream", price: 1.2 }, { name: "Minar Spezial Soße", price: 1.2 }, { name: "BBQ Soße", price: 1.2 },
+                        { name: "Sweet Chili Soße", price: 1.2 } ] },
     /* Separat im Becher – wird NIE in den Döner gegeben. Preise = Dip-Preise der Karte (Lieferando-Dips identisch, Sour Cream nur auf der Karte). */
     "doener-becher":  { label: "Soße separat im Becher (Aufpreis)", short: "SEPARAT IM BECHER", type: "count", maxEach: 5, options: [
                         { name: "Dönersoße", price: 1.2 }, { name: "Cocktailsoße", price: 1.2 }, { name: "Hot Cocktailsoße", price: 1.2 },
                         { name: "Sour Cream", price: 1.2 }, { name: "Minar Spezial Soße", price: 1.2 }, { name: "BBQ Soße", price: 1.2 },
                         { name: "Sweet Chili Soße", price: 1.2 }, { name: "Ketchup", price: 0.5 }, { name: "Mayo", price: 0.5 }, { name: "Remoulade", price: 0.5 } ] },
     "schaerfe":       { label: "Schärfe", type: "many", options: [{ name: "scharf" }] },
-    /* Partypizza: genau 4 Beläge (min = max = 4) – Auswahl aus den Belägen der Pizzakarte, ohne Fisch/Meeresfrüchte
-       (Allergenkennzeichnung der Nr. 136 enthält kein D) */
-    "partypizza-belag": { label: "Beläge – 4 nach Wahl", short: "Beläge", unit: "Beläge", unitOne: "Belag", type: "many", min: 4, max: 4, options: [
+    /* Partypizza Nr. 136: null bis vier der bisherigen Beläge. Keine neuen Zutaten freigeschaltet. */
+    "partypizza-belag": { label: "Bis zu 4 Beläge inklusive", short: "Beläge", type: "many", max: 4, open: true, clearLabel: "Keine zusätzlichen Beläge", options: [
                         { name: "Salami" }, { name: "Schinken" }, { name: "Sucuk" }, { name: "Hackfleischdrehspieß" }, { name: "Chicken" },
                         { name: "Champignons" }, { name: "Paprika" }, { name: "Peperoni" }, { name: "Jalapeños" }, { name: "Zwiebeln" },
                         { name: "Mais" }, { name: "Brokkoli" }, { name: "Spinat" }, { name: "Artischocken" }, { name: "Oliven" },
@@ -329,11 +337,11 @@ window.MINAR_DATA = {
     { nr: "88", cat: "dips", name: "Ketchup / Mayo / Remoulade", prices: [0.5], codes: "A,C,G,J,5", opts: ["dip-sorte"] },
 
     /* DÖNER */
-    { nr: "90", cat: "doener", name: "Hackfleischdrehspieß", desc: "mit Salat und Soße im Fladenbrot", prices: [7.0], codes: "A,C,G,F,J,6,7,8", opts: ["doener-sosse", "doener-becher", "schaerfe"] },
-    { nr: "91", cat: "doener", name: "Hackfleischdrehspieß Minar", desc: "mit Salat, Spiegelei und Soße im Fladenbrot", prices: [7.9], codes: "A,C,G,F,J,6,7,8", opts: ["doener-sosse", "doener-becher", "schaerfe"] },
-    { nr: "92", cat: "doener", name: "Vegetarisch", desc: "mit Weichkäse, Salat und Soße im Fladenbrot", prices: [7.0], codes: "A,C,G,6,7,8,9,13", tags: ["vegetarisch"], opts: ["doener-sosse", "doener-becher", "schaerfe"] },
-    { nr: "93", cat: "doener", name: "Dürüm", desc: "mit Hackfleischdrehspieß, Salat und Soße im Rollteig", prices: [8.5], codes: "A,C,G,F,J,6,7,8", opts: ["doener-sosse", "doener-becher", "schaerfe"] },
-    { nr: "94", cat: "doener", name: "Dürüm vegetarisch", desc: "mit Weichkäse, Salat und Soße im Rollteig", prices: [8.0], codes: "A,C,G,6,7,8", tags: ["vegetarisch"], opts: ["doener-sosse", "doener-becher", "schaerfe"] },
+    { nr: "90", cat: "doener", name: "Hackfleischdrehspieß", desc: "mit Salat und Soße im Fladenbrot", prices: [7.0], codes: "A,C,G,F,J,6,7,8", opts: ["doener-sosse", "doener-extra-im", "doener-becher", "schaerfe"] },
+    { nr: "91", cat: "doener", name: "Hackfleischdrehspieß Minar", desc: "mit Salat, Spiegelei und Soße im Fladenbrot", prices: [7.9], codes: "A,C,G,F,J,6,7,8", opts: ["doener-sosse", "doener-extra-im", "doener-becher", "schaerfe"] },
+    { nr: "92", cat: "doener", name: "Vegetarisch", desc: "mit Weichkäse, Salat und Soße im Fladenbrot", prices: [7.0], codes: "A,C,G,6,7,8,9,13", tags: ["vegetarisch"], opts: ["doener-sosse", "doener-extra-im", "doener-becher", "schaerfe"] },
+    { nr: "93", cat: "doener", name: "Dürüm", desc: "mit Hackfleischdrehspieß, Salat und Soße im Rollteig", prices: [8.5], codes: "A,C,G,F,J,6,7,8", opts: ["doener-sosse", "doener-extra-im", "doener-becher", "schaerfe"] },
+    { nr: "94", cat: "doener", name: "Dürüm vegetarisch", desc: "mit Weichkäse, Salat und Soße im Rollteig", prices: [8.0], codes: "A,C,G,6,7,8", tags: ["vegetarisch"], opts: ["doener-sosse", "doener-extra-im", "doener-becher", "schaerfe"] },
     { nr: "95", cat: "doener", name: "Falafel Teller", desc: "mit Falafel, Salat, Soße und Pommes", prices: [10.9], codes: "A,C,G,6,7,8", opts: ["doener-sosse", "doener-becher", "schaerfe"] },
     { nr: "96", cat: "doener", name: "Dönerteller", desc: "mit Hackfleischdrehspieß, Salat und Soße", prices: [10.9], codes: "A,C,G,F,J,6,7,8", opts: ["doener-sosse", "doener-becher", "schaerfe"] },
     { nr: "96a", cat: "doener", name: "Dönerteller mit Beilage", desc: "mit Hackfleischdrehspieß, Salat, Soße und wahlweise Pommes, Wedges oder Reis", prices: [11.9], codes: "A,C,G,F,J,6,7,8", opts: ["doener-sosse", "doener-becher", "schaerfe", "beilage-pwr"] },
@@ -384,7 +392,7 @@ window.MINAR_DATA = {
 
     /* PARTY PIZZA (40 × 60 cm) */
     { nr: "135", cat: "partypizza", name: "Partypizza Margherita", prices: [28.0], codes: "A,G" },
-    { nr: "136", cat: "partypizza", name: "Partypizza", desc: "mit vier Belägen nach Wahl", prices: [34.0], codes: "A,C,G,F,J,6,7,8", opts: ["partypizza-belag"] },
+    { nr: "136", cat: "partypizza", name: "Partypizza", desc: "Mit bis zu vier Belägen nach Wahl, auch ohne zusätzliche Beläge.", prices: [34.0], codes: "A,C,G,F,J,6,7,8", opts: ["partypizza-belag"] },
 
     /* NUDELGERICHTE */
     { nr: "139", cat: "nudeln", name: "Aglio Spaghetti", desc: "mit Knoblauch, Oliven, Peperoni", prices: [8.9], codes: "A,C,G,F,6,9", opts: ["nudel-sorte", "nudel-ueberb"] },
@@ -444,14 +452,14 @@ window.MINAR_DATA = {
     /* GETRÄNKE */
     { cat: "getraenke", name: "Ayran", prices: [["0,25 l", 1.5]], codes: "G", pfand: 0 },
     { cat: "getraenke", name: "Mineralwasser", prices: [["0,5 l", 2.0]], pfand: 0.25 },
-    { cat: "getraenke", name: "Multivitamin", prices: [["0,5 l", 2.5]], pfand: 0.25 },
+    { cat: "getraenke", name: "Multivitamin", displayName: "Multivitaminsaft", prices: [["0,5 l", 2.5]], pfand: 0.25 },
     { cat: "getraenke", name: "Coca-Cola", prices: [["0,33 l", 2.25], ["0,5 l", 2.5], ["1,0 l", 3.5]], codes: "O,2", pfand: 0.25 },
-    { cat: "getraenke", name: "Cola Zero", prices: [["0,33 l", 2.25], ["0,5 l", 2.5], ["1,0 l", 3.5]], codes: "O,2,11,12", pfand: 0.25 },
-    { cat: "getraenke", name: "Fanta", prices: [["0,33 l", 2.25], ["0,5 l", 2.5], ["1,0 l", 3.5]], codes: "2,4,5", pfand: 0.25 },
-    { cat: "getraenke", name: "Mezzo Mix", prices: [["0,33 l", 2.25], ["0,5 l", 2.5], ["1,0 l", 3.5]], codes: "O,2,4", pfand: 0.25 },
+    { cat: "getraenke", name: "Cola Zero", displayName: "Coca-Cola Zero Sugar", prices: [["0,33 l", 2.25], { label: "0,5 l · koffeinfrei", price: 2.5, codes: "2,11,12" }, ["1,0 l", 3.5]], codes: "O,2,11,12", pfand: 0.25 },
+    { cat: "getraenke", name: "Fanta", displayName: "Fanta Orange", prices: [["0,33 l", 2.25], ["0,5 l", 2.5], { label: "1,0 l", price: 3.5, pfand: 0.15 }], codes: "2,4,5", pfand: 0.25 },
+    { cat: "getraenke", name: "Mezzo Mix", prices: [["0,33 l", 2.25], ["0,5 l", 2.5], { label: "1,0 l", price: 3.5, pfand: 0.15 }], codes: "O,2,4", pfand: 0.25 },
     { cat: "getraenke", name: "Uludağ", prices: [["0,33 l", 2.25], ["0,5 l", 2.5], ["1,0 l", 3.5]], codes: "3,4", pfand: 0.25 },
     { cat: "getraenke", name: "Sprite", prices: [["0,33 l", 2.25], ["0,5 l", 2.5], ["1,0 l", 3.5]], codes: "4", pfand: 0.25 },
-    { cat: "getraenke", name: "Eistee", prices: [["1,0 l", 4.5]], pfand: 0.25 },
-    { cat: "getraenke", name: "Red Bull", desc: "Erhöhter Koffeingehalt. Für Kinder und schwangere oder stillende Frauen nicht empfohlen.", prices: [3.5], codes: "O,2", pfand: 0.25 }
+    { cat: "getraenke", name: "Eistee", displayName: "Eistee Pfirsich", prices: [["1,0 l", 4.5]], pfand: 0.25 },
+    { cat: "getraenke", name: "Red Bull", displayName: "Red Bull Energy Drink", desc: "Erhöhter Koffeingehalt. Für Kinder und schwangere oder stillende Frauen nicht empfohlen.", prices: [["0,25 l", 3.5]], codes: "O,2", pfand: 0.25 }
   ]
 };
